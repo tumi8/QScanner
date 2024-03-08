@@ -13,19 +13,23 @@ The scanner retrieves information regarding
 ## Contributors
 - Phillipe Buschmann, Technical University of Munich
 - [Johannes Zirngibl, Technical University of Munich](https://www.net.in.tum.de/members/zirngibl/)
+- [Chris Elgee](https://www.sans.org/profiles/christopher-elgee/), Counter Hack, for some odds and ends
 
 ## Build process
-Can only be used with go 1.16 at the moment.
+Can only be used with go 1.18 at the moment.
 
 - `git pull`
 - `go clean -modcache`
 - `go mod tidy`
 - `go build`
 
+## Build with Docker
+- `./build-docker.sh`
+
 ## Usage
 
 ```
-Usage of ./quic-scanner:
+Usage of ./qscanner:
   -bucket-refill-duration int
         sets the bucket refill duration in ms of the scan (default 100)
   -bucket-size int
@@ -52,6 +56,13 @@ Example:
 ```
 ./qscanner -qlog -keylog -output scan_2022_XX_YY -input input.txt -http3 -bucket-refill-duration 100 -bucket-size 1
 ```
+
+## Input
+
+The scanner expects an input file in CSV format with a single **IP,port** on each line.
+Only have Nmap output?
+No problem!
+Use `python3 xml2csv.py myNmapOutput.xml > input.txt` to create your input file.
 
 ## Output
 
